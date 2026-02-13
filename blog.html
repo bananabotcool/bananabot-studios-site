@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispatches from the Bunch - BananaBot Studios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          banana: '#FFD700',
+          charcoal: '#1A1A2E',
+          'charcoal-light': '#2A2A3E',
+          warmwhite: '#FFF8F0',
+          electric: '#00E676',
+          hotpink: '#FF3366',
+        },
+        fontFamily: {
+          heading: ['Inter', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #1A1A2E; }
+    .dark body { background-color: #1A1A2E; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; opacity: 0; }
+    .post-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, opacity 0.3s ease; opacity: 0; }
+    .post-body.open { max-height: 2000px; opacity: 1; }
+  </style>
+</head>
+<body class="font-body text-warmwhite min-h-screen">
+  <nav class="fixed top-0 w-full z-50 bg-charcoal/90 backdrop-blur-md border-b border-banana/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-banana tracking-tight">
+        BananaBot<span class="text-warmwhite">Studios</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Home</a>
+        <a href="about.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">About</a>
+        <a href="services.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Services</a>
+        <a href="projects.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Projects</a>
+        <a href="team.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">The Bunch</a>
+        <a href="blog.html" class="text-banana transition-colors text-sm font-bold">Blog</a>
+        <a href="contact.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="banana-toggle" id="theme-toggle" title="Toggle ripeness (light/dark mode)" style="width:56px;height:28px;border-radius:14px;position:relative;cursor:pointer;transition:background-color 0.3s;border:2px solid rgba(255,215,0,0.4);">
+          <div class="banana-knob" style="width:22px;height:22px;border-radius:50%;position:absolute;top:1px;left:1px;transition:transform 0.3s ease,background-color 0.3s;display:flex;align-items:center;justify-content:center;">
+            <svg style="width:14px;height:14px" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M75 20C75 20 85 40 80 60C75 80 50 90 30 85C30 85 55 85 65 65C75 45 70 25 75 20Z" stroke="rgba(0,0,0,0.2)" stroke-width="3"/>
+              <path d="M75 20C73 18 68 17 65 20C62 23 63 28 65 30" stroke="rgba(0,0,0,0.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-warmwhite">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-banana/20 px-6 py-4">
+      <a href="index.html" class="block py-2 text-warmwhite/80 hover:text-banana">Home</a>
+      <a href="about.html" class="block py-2 text-warmwhite/80 hover:text-banana">About</a>
+      <a href="services.html" class="block py-2 text-warmwhite/80 hover:text-banana">Services</a>
+      <a href="projects.html" class="block py-2 text-warmwhite/80 hover:text-banana">Projects</a>
+      <a href="team.html" class="block py-2 text-warmwhite/80 hover:text-banana">The Bunch</a>
+      <a href="blog.html" class="block py-2 text-banana font-bold">Blog</a>
+      <a href="contact.html" class="block py-2 text-warmwhite/80 hover:text-banana">Contact</a>
+    </div>
+  </nav>
+
+  <main class="pt-20">
+    <!-- Hero -->
+    <section class="py-16 px-6">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-4">
+          Dispatches from the <span class="text-banana">Bunch</span>
+        </h1>
+        <p class="text-warmwhite/60 text-lg max-w-2xl mx-auto">Thoughts, tutorials, and tales from the BananaBot Studios team. Peeled fresh.</p>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="px-6 mb-12">
+      <div class="max-w-7xl mx-auto flex flex-wrap gap-3 justify-center" id="filters">
+        <button data-cat="all" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold bg-banana text-charcoal transition-all duration-300">All</button>
+        <button data-cat="engineering" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-charcoal-light text-warmwhite/70 hover:bg-banana hover:text-charcoal transition-all duration-300">Engineering</button>
+        <button data-cat="design" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-charcoal-light text-warmwhite/70 hover:bg-banana hover:text-charcoal transition-all duration-300">Design</button>
+        <button data-cat="culture" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-charcoal-light text-warmwhite/70 hover:bg-banana hover:text-charcoal transition-all duration-300">Culture</button>
+        <button data-cat="tutorial" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-charcoal-light text-warmwhite/70 hover:bg-banana hover:text-charcoal transition-all duration-300">Tutorial</button>
+        <button data-cat="announcement" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-charcoal-light text-warmwhite/70 hover:bg-banana hover:text-charcoal transition-all duration-300">Announcement</button>
+      </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="px-6 mb-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="blog-card bg-charcoal-light rounded-2xl overflow-hidden border border-banana/10 hover:border-banana/30 transition-all duration-300" data-category="announcement">
+          <div class="md:flex">
+            <div class="md:w-1/2 bg-gradient-to-br from-banana/20 to-hotpink/10 flex items-center justify-center p-12">
+              <svg class="w-32 h-32 text-banana/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="md:w-1/2 p-8 md:p-10 flex flex-col justify-center">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-hotpink/20 text-hotpink">Featured</span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-banana/15 text-banana">Announcement</span>
+              </div>
+              <h2 class="text-3xl font-bold mb-3">BananaBot Studios Launches v2.0 Platform</h2>
+              <div class="flex items-center gap-4 text-warmwhite/50 text-sm mb-4">
+                <span>Feb 10, 2026</span>
+                <span class="w-1 h-1 rounded-full bg-warmwhite/30"></span>
+                <span>Maya Plantain, CEO</span>
+              </div>
+              <p class="text-warmwhite/70 leading-relaxed mb-6">After months of relentless iteration, we're thrilled to unveil BananaBot Platform v2.0 -- a ground-up rethink of how teams build, deploy, and scale intelligent automation. New architecture, new APIs, same banana energy.</p>
+              <div class="post-body" id="featured-body">
+                <div class="border-t border-banana/10 pt-6 text-warmwhite/70 leading-relaxed space-y-4">
+                  <p>The v2.0 platform introduces a completely re-engineered orchestration layer. We moved from a monolithic event loop to a distributed actor model -- each bot instance now runs in its own lightweight sandbox with deterministic replay capabilities.</p>
+                  <p>Key highlights include: sub-100ms cold starts via our custom WASM runtime, a declarative pipeline DSL that replaces 80% of boilerplate configuration, and native streaming support for real-time data sources. The new SDK drops from 47 API calls for a standard integration down to 6.</p>
+                  <p>We also shipped a visual debugger (codename "Peel") that lets you step through bot decision trees in real time, inspect state at any node, and hot-swap logic without redeployment. Early testers called it "the thing I didn't know I needed."</p>
+                  <p>Migration guides are live at docs.bananbot.dev/v2. Existing v1 bots continue to run unchanged -- we're maintaining backward compatibility through our bridge layer for at least 18 months.</p>
+                </div>
+              </div>
+              <button onclick="togglePost('featured-body', this)" class="read-more-btn text-banana font-semibold text-sm hover:text-banana/80 transition-colors self-start flex items-center gap-2 mt-2">
+                Read more <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post Grid -->
+    <section class="px-6 pb-20">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="posts-grid">
+
+        <!-- Post 1 -->
+        <article class="blog-card bg-charcoal-light rounded-2xl overflow-hidden border border-banana/10 hover:border-banana/30 transition-all duration-300 hover:scale-[1.02] flex flex-col" data-category="engineering">
+          <div class="h-48 bg-gradient-to-br from-electric/15 to-banana/10 flex items-center justify-center">
+            <svg class="w-16 h-16 text-electric/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-electric self-start mb-3">Engineering</span>
+            <h3 class="text-xl font-bold mb-2">Zero-Copy Parsing at Scale: Lessons from 10B Requests</h3>
+            <div class="flex items-center gap-3 text-warmwhite/50 text-xs mb-3">
+              <span>Feb 5, 2026</span>
+              <span class="w-1 h-1 rounded-full bg-warmwhite/30"></span>
+              <span>Rusty Compilesworth</span>
+            </div>
+            <p class="text-warmwhite/60 text-sm leading-relaxed mb-4 flex-1">How we eliminated 40% of heap allocations in our message parser by switching to a zero-copy architecture. The journey from O(n) copies to O(1) and the edge cases that almost broke us.</p>
+            <div class="post-body" id="post-1">
+              <div class="border-t border-banana/10 pt-4 text-warmwhite/60 text-sm leading-relaxed space-y-3 mb-4">
+                <p>When your parser handles 10 billion requests per day, every unnecessary memcpy is a tax on your infrastructure budget. We started profiling after noticing a 15% CPU regression in our ingestion pipeline -- flame graphs pointed straight at serde deserialization.</p>
+                <p>The fix was conceptually simple: instead of copying byte slices into owned Strings, we borrow references into the original buffer. In practice, this meant wrestling with Rust's borrow checker for three weeks straight. Lifetime annotations cascaded through 47 structs.</p>
+                <p>The payoff: 40% fewer heap allocations, 28% lower p99 latency, and a parser that processes 2.3M messages/sec on a single core. The edge case that nearly killed us? UTF-8 sequences split across chunk boundaries. We solved it with a 64-byte rollover buffer.</p>
+              </div>
+            </div>
+            <button onclick="togglePost('post-1', this)" class="read-more-btn text-banana font-semibold text-sm hover:text-banana/80 transition-colors self-start flex items-center gap-2">
+              Read more <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="blog-card bg-charcoal-light rounded-2xl overflow-hidden border border-banana/10 hover:border-banana/30 transition-all duration-300 hover:scale-[1.02] flex flex-col" data-category="design">
+          <div class="h-48 bg-gradient-to-br from-hotpink/15 to-banana/10 flex items-center justify-center">
+            <svg class="w-16 h-16 text-hotpink/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-hotpink/15 text-hotpink self-start mb-3">Design</span>
+            <h3 class="text-xl font-bold mb-2">Why We Killed Our Design System (And Built a Better One)</h3>
+            <div class="flex items-center gap-3 text-warmwhite/50 text-xs mb-3">
+              <span>Jan 28, 2026</span>
+              <span class="w-1 h-1 rounded-full bg-warmwhite/30"></span>
+              <span>Pixel Peelerton</span>
+            </div>
+            <p class="text-warmwhite/60 text-sm leading-relaxed mb-4 flex-1">Our design tokens were a mess. 847 color variables, 12 spacing scales, and a component library nobody trusted. Here's how we burned it down and rebuilt from first principles.</p>
+            <div class="post-body" id="post-2">
+              <div class="border-t border-banana/10 pt-4 text-warmwhite/60 text-sm leading-relaxed space-y-3 mb-4">
+                <p>The old system grew organically over three years. Every designer added "just one more variant," every project introduced "temporary" overrides that became permanent. When we audited, we found 23 different shades of grey in production.</p>
+                <p>The new system uses a constraint-based approach: 5 semantic colors, 4-step spacing scale, and components built on composition rather than configuration. Every token maps to a purpose, not a value. Designers now say "use surface-elevated" instead of debating hex codes.</p>
+                <p>Adoption was the hardest part. We ran a 2-week migration sprint, paired designers with engineers, and automated 70% of the token replacement with AST transforms. The remaining 30% was manual -- and revealed bugs we'd been shipping for months.</p>
+              </div>
+            </div>
+            <button onclick="togglePost('post-2', this)" class="read-more-btn text-banana font-semibold text-sm hover:text-banana/80 transition-colors self-start flex items-center gap-2">
+              Read more <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="blog-card bg-charcoal-light rounded-2xl overflow-hidden border border-banana/10 hover:border-banana/30 transition-all duration-300 hover:scale-[1.02] flex flex-col" data-category="tutorial">
+          <div class="h-48 bg-gradient-to-br from-banana/20 to-electric/10 flex items-center justify-center">
+            <svg class="w-16 h-16 text-banana/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-banana/15 text-banana self-start mb-3">Tutorial</span>
+            <h3 class="text-xl font-bold mb-2">Build a Real-Time Dashboard in 30 Minutes with BananaBot SDK</h3>
+            <div class="flex items-center gap-3 text-warmwhite/50 text-xs mb-3">
+              <span>Jan 20, 2026</span>
+              <span class="w-1 h-1 rounded-full bg-warmwhite/30"></span>
+              <span>Dev Banana</span>
+            </div>
+            <p class="text-warmwhite/60 text-sm leading-relaxed mb-4 flex-1">A step-by-step walkthrough of building a live metrics dashboard using our SDK's streaming API. WebSockets, server-sent events, and reactive state -- all in vanilla JS.</p>
+            <div class="post-body" id="post-3">
+              <div class="border-t border-banana/10 pt-4 text-warmwhite/60 text-sm leading-relaxed space-y-3 mb-4">
+                <p>Start by installing the SDK: <code class="bg-charcoal px-2 py-0.5 rounded text-banana text-xs">npm install @bananabot/sdk</code>. Initialize a client with your API key and connect to the streaming endpoint. The SDK handles reconnection, backpressure, and message ordering automatically.</p>
+                <p>For the UI, we use a single reactive store pattern -- no framework needed. Each metric subscribes to a topic, and the SDK dispatches updates via a typed EventEmitter. Bind DOM updates directly to events, and you get 60fps rendering with zero diffing overhead.</p>
+                <p>The final dashboard renders 12 live charts, handles 500 updates/sec, and weighs 14KB gzipped. Total code: 180 lines of JS, 40 lines of CSS. The repo is open-source at github.com/bananabot/dashboard-demo.</p>
+              </div>
+            </div>
+            <button onclick="togglePost('post-3', this)" class="read-more-btn text-banana font-semibold text-sm hover:text-banana/80 transition-colors self-start flex items-center gap-2">
+              Read more <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="blog-card bg-charcoal-light rounded-2xl overflow-hidden border border-banana/10 hover:border-banana/30 transition-all duration-300 hover:scale-[1.02] flex flex-col" data-category="culture">
+          <div class="h-48 bg-gradient-to-br from-banana/15 to-hotpink/15 flex items-center justify-center">
+            <svg class="w-16 h-16 text-banana/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-banana/10 text-banana/80 self-start mb-3">Culture</span>
+            <h3 class="text-xl font-bold mb-2">How We Do Remote: Async-First and Banana Fridays</h3>
+            <div class="flex items-center gap-3 text-warmwhite/50 text-xs mb-3">
+              <span>Jan 14, 2026</span>
+              <span class="w-1 h-1 rounded-full bg-warmwhite/30"></span>
+              <span>Maya Plantain</span>
+            </div>
+            <p class="text-warmwhite/60 text-sm leading-relaxed mb-4 flex-1">We're fully remote across 8 time zones. Here's our playbook for staying productive without losing our minds -- including our beloved Banana Friday tradition.</p>
+            <div class="post-body" id="post-4">
+              <div class="border-t border-banana/10 pt-4 text-warmwhite/60 text-sm leading-relaxed space-y-3 mb-4">
+                <p>Rule one: meetings are a last resort. Every decision starts as a written proposal in our internal RFC system. Comments are async, decisions are documented, and nobody has to set a 3 AM alarm for a "quick sync."</p>
+                <p>Banana Friday is our one synchronous ritual. Every Friday, the whole team joins a 45-minute video call with zero agenda. People share what they're excited about, demo weird side projects, or just chat. Last week someone live-coded a banana ripeness detector using their webcam.</p>
+                <p>The key insight: async-first doesn't mean anti-social. It means respecting time zones and giving people space to do deep work. Our shipping velocity actually increased 30% after we cut recurring meetings from 12 hours/week to 2.</p>
+              </div>
+            </div>
+            <button onclick="togglePost('post-4', this)" class="read-more-btn text-banana font-semibold text-sm hover:text-banana/80 transition-colors self-start flex items-center gap-2">
+              Read more <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Post 5 -->
+        <article class="blog-card bg-charcoal-light rounded-2xl overflow-hidden border border-banana/10 hover:border-banana/30 transition-all duration-300 hover:scale-[1.02] flex flex-col" data-category="engineering">
+          <div class="h-48 bg-gradient-to-br from-electric/10 to-charcoal-light flex items-center justify-center">
+            <svg class="w-16 h-16 text-electric/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-electric self-start mb-3">Engineering</span>
+            <h3 class="text-xl font-bold mb-2">Sandboxing Untrusted Code: Our WASM Isolation Story</h3>
+            <div class="flex items-center gap-3 text-warmwhite/50 text-xs mb-3">
+              <span>Jan 7, 2026</span>
+              <span class="w-1 h-1 rounded-full bg-warmwhite/30"></span>
+              <span>Chip Nanobyte</span>
+            </div>
+            <p class="text-warmwhite/60 text-sm leading-relaxed mb-4 flex-1">Running user-submitted code safely is one of the hardest problems in platform engineering. Here's how we built a WASM-based sandbox that executes 50K functions per second with zero escapes.</p>
+            <div class="post-body" id="post-5">
+              <div class="border-t border-banana/10 pt-4 text-warmwhite/60 text-sm leading-relaxed space-y-3 mb-4">
+                <p>We evaluated containers, Firecracker microVMs, and V8 isolates before landing on WASM. The deciding factor was startup time: our use case requires spinning up a fresh execution environment for every function invocation. WASM gives us sub-millisecond cold starts with deterministic resource limits.</p>
+                <p>The sandbox enforces strict capability-based security. User code cannot access the network, filesystem, or system clock unless explicitly granted through our capability token system. Memory is capped at 256MB per instance with guard pages to prevent out-of-bounds access.</p>
+                <p>We've run this in production for 8 months across 2.1 billion invocations with zero sandbox escapes. The attack surface is minimal: the WASM runtime validates all instructions at compile time, and our host function interface exposes exactly 14 operations -- no more.</p>
+              </div>
+            </div>
+            <button onclick="togglePost('post-5', this)" class="read-more-btn text-banana font-semibold text-sm hover:text-banana/80 transition-colors self-start flex items-center gap-2">
+              Read more <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-charcoal border-t border-banana/20 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-banana font-bold text-lg mb-4">BananaBot<span class="text-warmwhite">Studios</span></h3>
+          <p class="text-warmwhite/60 text-sm">Built different. Built bananas.</p>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Navigate</h4>
+          <div class="flex flex-col gap-2">
+            <a href="index.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Home</a>
+            <a href="about.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">About</a>
+            <a href="services.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Services</a>
+            <a href="projects.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Projects</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Company</h4>
+          <div class="flex flex-col gap-2">
+            <a href="team.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">The Bunch</a>
+            <a href="blog.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Blog</a>
+            <a href="contact.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Connect</h4>
+          <div class="flex gap-4">
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-banana/10 mt-8 pt-8 text-center">
+        <p class="text-warmwhite/40 text-sm">&copy; 2026 BananaBot Studios. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // Mobile menu toggle
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+  // Theme toggle
+  // Banana ripeness theme toggle + localStorage
+  function applyTheme(dark) {
+    if (dark) { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+    localStorage.setItem('bb-theme', dark ? 'dark' : 'light');
+    // Update knob colors
+    var knob = document.querySelector('.banana-knob');
+    if (knob) { knob.style.transform = dark ? 'translateX(28px)' : 'translateX(0)'; knob.style.background = dark ? '#8B6914' : '#7CCD3A'; }
+    var tog = document.querySelector('.banana-toggle');
+    if (tog) { tog.style.background = dark ? '#2A2A3E' : '#e8e0d4'; }
+  }
+  var saved = localStorage.getItem('bb-theme');
+  if (saved === 'light') { applyTheme(false); } else { applyTheme(true); }
+  document.getElementById('theme-toggle')?.addEventListener('click', function() {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  // Post expand/collapse
+  function togglePost(id, btn) {
+    const body = document.getElementById(id);
+    const arrow = btn.querySelector('svg');
+    body.classList.toggle('open');
+    arrow.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+    btn.childNodes[0].textContent = body.classList.contains('open') ? 'Read less ' : 'Read more ';
+  }
+
+  // Category filter
+  document.getElementById('filters').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('bg-banana', 'text-charcoal', 'active');
+      b.classList.add('bg-charcoal-light', 'text-warmwhite/70');
+    });
+    btn.classList.add('bg-banana', 'text-charcoal', 'active');
+    btn.classList.remove('bg-charcoal-light', 'text-warmwhite/70');
+    document.querySelectorAll('.blog-card').forEach(card => {
+      if (cat === 'all' || card.dataset.category === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animate-fade-in-up'); observer.unobserve(e.target); }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.blog-card').forEach(c => observer.observe(c));
+  </script>
+</body>
+</html>

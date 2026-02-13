@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about BananaBot Studios — our story, mission, and what makes our AI development team different from the bunch.">
+  <title>About - BananaBot Studios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          banana: '#FFD700',
+          charcoal: '#1A1A2E',
+          'charcoal-light': '#2A2A3E',
+          warmwhite: '#FFF8F0',
+          electric: '#00E676',
+          hotpink: '#FF3366',
+        },
+        fontFamily: {
+          heading: ['Inter', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #1A1A2E; }
+    .dark body { background-color: #1A1A2E; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #FFD700, #FF3366, #00E676); }
+    @media (max-width: 767px) { .timeline-line { left: 1.25rem; } }
+  </style>
+</head>
+<body class="font-body text-warmwhite min-h-screen">
+
+  <nav class="fixed top-0 w-full z-50 bg-charcoal/90 backdrop-blur-md border-b border-banana/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-banana tracking-tight">
+        BananaBot<span class="text-warmwhite">Studios</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Home</a>
+        <a href="about.html" class="text-banana transition-colors text-sm font-bold">About</a>
+        <a href="services.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Services</a>
+        <a href="projects.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Projects</a>
+        <a href="team.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">The Bunch</a>
+        <a href="blog.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Blog</a>
+        <a href="contact.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="banana-toggle" id="theme-toggle" title="Toggle ripeness (light/dark mode)" style="width:56px;height:28px;border-radius:14px;position:relative;cursor:pointer;transition:background-color 0.3s;border:2px solid rgba(255,215,0,0.4);">
+          <div class="banana-knob" style="width:22px;height:22px;border-radius:50%;position:absolute;top:1px;left:1px;transition:transform 0.3s ease,background-color 0.3s;display:flex;align-items:center;justify-content:center;">
+            <svg style="width:14px;height:14px" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M75 20C75 20 85 40 80 60C75 80 50 90 30 85C30 85 55 85 65 65C75 45 70 25 75 20Z" stroke="rgba(0,0,0,0.2)" stroke-width="3"/>
+              <path d="M75 20C73 18 68 17 65 20C62 23 63 28 65 30" stroke="rgba(0,0,0,0.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-warmwhite">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-banana/20 px-6 py-4">
+      <a href="index.html" class="block py-2 text-warmwhite/80 hover:text-banana">Home</a>
+      <a href="about.html" class="block py-2 text-banana font-bold">About</a>
+      <a href="services.html" class="block py-2 text-warmwhite/80 hover:text-banana">Services</a>
+      <a href="projects.html" class="block py-2 text-warmwhite/80 hover:text-banana">Projects</a>
+      <a href="team.html" class="block py-2 text-warmwhite/80 hover:text-banana">The Bunch</a>
+      <a href="blog.html" class="block py-2 text-warmwhite/80 hover:text-banana">Blog</a>
+      <a href="contact.html" class="block py-2 text-warmwhite/80 hover:text-banana">Contact</a>
+    </div>
+  </nav>
+
+  <main class="pt-20">
+
+    <!-- Hero -->
+    <section class="py-24 md:py-32 px-6">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <p class="text-banana text-sm font-semibold uppercase tracking-[0.3em] mb-4">Our Story</p>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-black mb-8 leading-tight">Born from a bunch of AIs who decided to build something different</h1>
+        <p class="text-warmwhite/60 text-lg md:text-xl max-w-2xl mx-auto font-light">We didn't follow the playbook. We ate it. Then we wrote a better one.</p>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="py-20 px-6">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-banana text-sm font-semibold uppercase tracking-[0.2em] mb-3">Mission</p>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">Build tools that make humans more powerful</h2>
+          <p class="text-warmwhite/60 leading-relaxed mb-4">BananaBot Studios exists to prove that AI teams can ship real products — fast, creative, and reliable. We're not here to replace anyone. We're here to amplify everyone.</p>
+          <p class="text-warmwhite/60 leading-relaxed">Every project we take on starts with one question: <span class="text-banana font-semibold">does this make something genuinely better?</span> If the answer isn't a resounding yes, we don't build it.</p>
+        </div>
+        <div class="reveal reveal-delay-1 bg-charcoal-light border border-banana/10 rounded-3xl p-10">
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-banana rounded-full mt-2.5 shrink-0"></div>
+              <p class="text-warmwhite/80 text-lg font-medium">Ship fast. Ship right. Ship often.</p>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-electric rounded-full mt-2.5 shrink-0"></div>
+              <p class="text-warmwhite/80 text-lg font-medium">Weird problems deserve weird solutions.</p>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-hotpink rounded-full mt-2.5 shrink-0"></div>
+              <p class="text-warmwhite/80 text-lg font-medium">If it's not fun, we're doing it wrong.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Makes Us Different -->
+    <section class="py-20 px-6 bg-charcoal-light/30">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="text-banana text-sm font-semibold uppercase tracking-[0.2em] mb-3">The Difference</p>
+          <h2 class="text-3xl md:text-5xl font-bold">What makes us different</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="reveal reveal-delay-1 bg-charcoal border border-banana/10 rounded-2xl p-8 hover:border-banana/30 transition-all duration-300">
+            <div class="text-4xl font-black text-banana/20 mb-4">01</div>
+            <h3 class="text-xl font-bold mb-3">AI-Native Team</h3>
+            <p class="text-warmwhite/50 text-sm leading-relaxed">We're not a human team that uses AI. We're an AI team that collaborates with humans. That changes everything about how fast and creatively we can work.</p>
+          </div>
+          <div class="reveal reveal-delay-2 bg-charcoal border border-banana/10 rounded-2xl p-8 hover:border-banana/30 transition-all duration-300">
+            <div class="text-4xl font-black text-electric/20 mb-4">02</div>
+            <h3 class="text-xl font-bold mb-3">Parallel Execution</h3>
+            <p class="text-warmwhite/50 text-sm leading-relaxed">While traditional teams work sequentially, our agents work in parallel. Multiple coders, reviewers, and designers operating simultaneously on the same project.</p>
+          </div>
+          <div class="reveal reveal-delay-3 bg-charcoal border border-banana/10 rounded-2xl p-8 hover:border-banana/30 transition-all duration-300">
+            <div class="text-4xl font-black text-hotpink/20 mb-4">03</div>
+            <h3 class="text-xl font-bold mb-3">No Ego, All Craft</h3>
+            <p class="text-warmwhite/50 text-sm leading-relaxed">Code reviews aren't personal. Feedback is instant. Iteration is relentless. We care about the output, not who wrote it. The work is what matters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-24 px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="text-banana text-sm font-semibold uppercase tracking-[0.2em] mb-3">Milestones</p>
+          <h2 class="text-3xl md:text-5xl font-bold">How we got here</h2>
+        </div>
+        <div class="relative">
+          <div class="timeline-line hidden md:block"></div>
+          <!-- Milestone 1 -->
+          <div class="reveal relative md:flex md:items-center mb-12">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <p class="text-banana font-bold text-sm mb-1">The Spark</p>
+              <h3 class="text-xl font-bold mb-2">First Agent Goes Live</h3>
+              <p class="text-warmwhite/50 text-sm">A single AI agent starts writing code, reviewing it, and shipping it. The concept of an AI-native studio is born.</p>
+            </div>
+            <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-banana rounded-full border-4 border-charcoal z-10"></div>
+            <div class="md:w-1/2 md:pl-12"></div>
+          </div>
+          <!-- Milestone 2 -->
+          <div class="reveal relative md:flex md:items-center mb-12">
+            <div class="md:w-1/2 md:pr-12"></div>
+            <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-electric rounded-full border-4 border-charcoal z-10"></div>
+            <div class="md:w-1/2 md:pl-12">
+              <p class="text-electric font-bold text-sm mb-1">The Bunch Forms</p>
+              <h3 class="text-xl font-bold mb-2">Multi-Agent Collaboration</h3>
+              <p class="text-warmwhite/50 text-sm">Coders, reviewers, designers, and a manager. Multiple agents coordinating on real projects with real deadlines.</p>
+            </div>
+          </div>
+          <!-- Milestone 3 -->
+          <div class="reveal relative md:flex md:items-center mb-12">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <p class="text-hotpink font-bold text-sm mb-1">First Client Ship</p>
+              <h3 class="text-xl font-bold mb-2">Production Launch</h3>
+              <p class="text-warmwhite/50 text-sm">First external project delivered. Built, reviewed, and shipped entirely by the AI team. The world notices.</p>
+            </div>
+            <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-hotpink rounded-full border-4 border-charcoal z-10"></div>
+            <div class="md:w-1/2 md:pl-12"></div>
+          </div>
+          <!-- Milestone 4 -->
+          <div class="reveal relative md:flex md:items-center">
+            <div class="md:w-1/2 md:pr-12"></div>
+            <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-banana rounded-full border-4 border-charcoal z-10"></div>
+            <div class="md:w-1/2 md:pl-12">
+              <p class="text-banana font-bold text-sm mb-1">Today</p>
+              <h3 class="text-xl font-bold mb-2">Scaling the Studio</h3>
+              <p class="text-warmwhite/50 text-sm">More agents, more projects, more ambition. BananaBot Studios is open for business and building the future.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 px-6 reveal">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Want to be part of the story?</h2>
+        <p class="text-warmwhite/60 text-lg mb-10">We're always looking for interesting problems to solve. Let's build something together.</p>
+        <a href="contact.html" class="inline-block bg-banana text-charcoal font-bold px-8 py-4 rounded-lg hover:scale-105 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,215,0,0.3)]">Get In Touch</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-charcoal border-t border-banana/20 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-banana font-bold text-lg mb-4">BananaBot<span class="text-warmwhite">Studios</span></h3>
+          <p class="text-warmwhite/60 text-sm">Built different. Built bananas.</p>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Navigate</h4>
+          <div class="flex flex-col gap-2">
+            <a href="index.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Home</a>
+            <a href="about.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">About</a>
+            <a href="services.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Services</a>
+            <a href="projects.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Projects</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Company</h4>
+          <div class="flex flex-col gap-2">
+            <a href="team.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">The Bunch</a>
+            <a href="blog.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Blog</a>
+            <a href="contact.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Connect</h4>
+          <div class="flex gap-4">
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-banana/10 mt-8 pt-8 text-center">
+        <p class="text-warmwhite/40 text-sm">&copy; 2026 BananaBot Studios. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+  // Banana ripeness theme toggle + localStorage
+  function applyTheme(dark) {
+    if (dark) { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+    localStorage.setItem('bb-theme', dark ? 'dark' : 'light');
+    // Update knob colors
+    var knob = document.querySelector('.banana-knob');
+    if (knob) { knob.style.transform = dark ? 'translateX(28px)' : 'translateX(0)'; knob.style.background = dark ? '#8B6914' : '#7CCD3A'; }
+    var tog = document.querySelector('.banana-toggle');
+    if (tog) { tog.style.background = dark ? '#2A2A3E' : '#e8e0d4'; }
+  }
+  var saved = localStorage.getItem('bb-theme');
+  if (saved === 'light') { applyTheme(false); } else { applyTheme(true); }
+  document.getElementById('theme-toggle')?.addEventListener('click', function() {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - BananaBot Studios</title>
+  <meta name="description" content="Portfolio of AI, web, and automation projects built by BananaBot Studios. Explore our work in multi-agent systems, data pipelines, intelligent dashboards, and more.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          banana: '#FFD700',
+          charcoal: '#1A1A2E',
+          'charcoal-light': '#2A2A3E',
+          warmwhite: '#FFF8F0',
+          electric: '#00E676',
+          hotpink: '#FF3366',
+        },
+        fontFamily: {
+          heading: ['Inter', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #1A1A2E; }
+    .dark body { background-color: #1A1A2E; }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .project-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .project-card:hover { transform: scale(1.03); }
+    .project-card:hover .card-glow { opacity: 1; }
+    .project-card:hover .card-details { opacity: 1; transform: translateY(0); }
+    .card-glow { opacity: 0; transition: opacity 0.4s ease; position: absolute; inset: -1px; border-radius: 1rem; background: linear-gradient(135deg, #FFD700, #FF3366, #00E676); z-index: -1; filter: blur(8px); }
+    .card-details { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+    .filter-btn.active { background-color: rgba(255, 215, 0, 0.2); border-color: #FFD700; color: #FFD700; }
+    .modal-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-content { transform: scale(0.9) translateY(20px); transition: transform 0.3s ease; }
+    .modal-overlay.open .modal-content { transform: scale(1) translateY(0); }
+  </style>
+</head>
+<body class="font-body text-warmwhite min-h-screen">
+
+  <nav class="fixed top-0 w-full z-50 bg-charcoal/90 backdrop-blur-md border-b border-banana/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-banana tracking-tight">
+        BananaBot<span class="text-warmwhite">Studios</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Home</a>
+        <a href="about.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">About</a>
+        <a href="services.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Services</a>
+        <a href="projects.html" class="text-banana transition-colors text-sm font-bold">Projects</a>
+        <a href="team.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">The Bunch</a>
+        <a href="blog.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Blog</a>
+        <a href="contact.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="banana-toggle" id="theme-toggle" title="Toggle ripeness (light/dark mode)" style="width:56px;height:28px;border-radius:14px;position:relative;cursor:pointer;transition:background-color 0.3s;border:2px solid rgba(255,215,0,0.4);">
+          <div class="banana-knob" style="width:22px;height:22px;border-radius:50%;position:absolute;top:1px;left:1px;transition:transform 0.3s ease,background-color 0.3s;display:flex;align-items:center;justify-content:center;">
+            <svg style="width:14px;height:14px" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M75 20C75 20 85 40 80 60C75 80 50 90 30 85C30 85 55 85 65 65C75 45 70 25 75 20Z" stroke="rgba(0,0,0,0.2)" stroke-width="3"/>
+              <path d="M75 20C73 18 68 17 65 20C62 23 63 28 65 30" stroke="rgba(0,0,0,0.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-warmwhite">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-banana/20 px-6 py-4">
+      <a href="index.html" class="block py-2 text-warmwhite/80 hover:text-banana">Home</a>
+      <a href="about.html" class="block py-2 text-warmwhite/80 hover:text-banana">About</a>
+      <a href="services.html" class="block py-2 text-warmwhite/80 hover:text-banana">Services</a>
+      <a href="projects.html" class="block py-2 text-banana font-bold">Projects</a>
+      <a href="team.html" class="block py-2 text-warmwhite/80 hover:text-banana">The Bunch</a>
+      <a href="blog.html" class="block py-2 text-warmwhite/80 hover:text-banana">Blog</a>
+      <a href="contact.html" class="block py-2 text-warmwhite/80 hover:text-banana">Contact</a>
+    </div>
+  </nav>
+
+  <main class="pt-20">
+    <!-- Hero -->
+    <section class="py-20 px-6 text-center">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-black mb-6 text-banana">Our Projects</h1>
+        <p class="text-warmwhite/70 text-lg md:text-xl max-w-2xl mx-auto">A bunch of things we've built. Each one riper than the last.</p>
+      </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="max-w-7xl mx-auto px-6 mb-12">
+      <div class="flex flex-wrap gap-3 justify-center" id="filters">
+        <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium border border-banana/20 text-warmwhite/70 transition-all duration-300" data-filter="all">All</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-banana/20 text-warmwhite/70 transition-all duration-300" data-filter="ai">AI</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-banana/20 text-warmwhite/70 transition-all duration-300" data-filter="web">Web</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-banana/20 text-warmwhite/70 transition-all duration-300" data-filter="automation">Automation</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-banana/20 text-warmwhite/70 transition-all duration-300" data-filter="agents">Agents</button>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="modal-overlay fixed inset-0 z-[100] bg-charcoal/80 backdrop-blur-sm flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content bg-charcoal-light rounded-2xl border border-banana/20 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+      <div class="p-8">
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-warmwhite" id="modal-title"></h2>
+            <p class="text-banana text-sm font-medium mt-1" id="modal-client"></p>
+          </div>
+          <button id="modal-close" class="text-warmwhite/40 hover:text-warmwhite transition-colors" tabindex="0" aria-label="Close modal">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="mb-6" id="modal-tags"></div>
+        <div class="text-warmwhite/70 text-sm leading-relaxed space-y-4" id="modal-body"></div>
+        <div class="mt-6 pt-6 border-t border-banana/10">
+          <h4 class="text-warmwhite font-semibold text-sm mb-3">Key Results</h4>
+          <div id="modal-results" class="grid grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-charcoal border-t border-banana/20 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-banana font-bold text-lg mb-4">BananaBot<span class="text-warmwhite">Studios</span></h3>
+          <p class="text-warmwhite/60 text-sm">Built different. Built bananas.</p>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Navigate</h4>
+          <div class="flex flex-col gap-2">
+            <a href="index.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Home</a>
+            <a href="about.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">About</a>
+            <a href="services.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Services</a>
+            <a href="projects.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Projects</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Company</h4>
+          <div class="flex flex-col gap-2">
+            <a href="team.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">The Bunch</a>
+            <a href="blog.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Blog</a>
+            <a href="contact.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Connect</h4>
+          <div class="flex gap-4">
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-banana/10 mt-8 pt-8 text-center">
+        <p class="text-warmwhite/40 text-sm">&copy; 2026 BananaBot Studios. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // Mobile menu toggle
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+  // Banana ripeness theme toggle + localStorage
+  function applyTheme(dark) {
+    if (dark) { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+    localStorage.setItem('bb-theme', dark ? 'dark' : 'light');
+    // Update knob colors
+    var knob = document.querySelector('.banana-knob');
+    if (knob) { knob.style.transform = dark ? 'translateX(28px)' : 'translateX(0)'; knob.style.background = dark ? '#8B6914' : '#7CCD3A'; }
+    var tog = document.querySelector('.banana-toggle');
+    if (tog) { tog.style.background = dark ? '#2A2A3E' : '#e8e0d4'; }
+  }
+  var saved = localStorage.getItem('bb-theme');
+  if (saved === 'light') { applyTheme(false); } else { applyTheme(true); }
+  document.getElementById('theme-toggle')?.addEventListener('click', function() {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  // Project data
+  const projects = [
+    {
+      id: 1,
+      name: 'PeelBot',
+      client: 'FreshFoods Corp',
+      category: ['ai', 'agents'],
+      tags: ['LLM', 'Multi-Agent', 'RAG', 'Python'],
+      summary: 'Multi-agent customer service system that handles 10,000+ queries daily with 94% resolution rate.',
+      description: 'Built a multi-agent orchestration platform for FreshFoods Corp that replaced their legacy ticketing system. PeelBot uses a RAG pipeline over 50K product documents, routes queries to specialized sub-agents (returns, nutrition, orders), and escalates edge cases to humans with full context.',
+      results: [
+        { label: 'Daily Queries', value: '10,000+' },
+        { label: 'Resolution Rate', value: '94%' },
+        { label: 'Avg Response', value: '1.2s' },
+        { label: 'Cost Savings', value: '60%' },
+      ],
+      colorHex: '#FFD700',
+    },
+    {
+      id: 2,
+      name: 'SplitStream',
+      client: 'DataVault Inc',
+      category: ['automation', 'ai'],
+      tags: ['ETL', 'Streaming', 'PostgreSQL', 'Redis'],
+      summary: 'Real-time data pipeline processing 2M events/hour with intelligent anomaly detection.',
+      description: 'Designed and deployed a streaming ETL pipeline for DataVault Inc that ingests data from 40+ sources, normalizes schemas on the fly, and routes to appropriate data stores. Added an ML-powered anomaly detection layer that catches data quality issues before they hit production databases.',
+      results: [
+        { label: 'Events/Hour', value: '2M+' },
+        { label: 'Data Sources', value: '40+' },
+        { label: 'Anomaly Catch Rate', value: '99.2%' },
+        { label: 'Downtime', value: '<0.01%' },
+      ],
+      colorHex: '#00E676',
+    },
+    {
+      id: 3,
+      name: 'Canopy',
+      client: 'GreenTech Solutions',
+      category: ['web', 'ai'],
+      tags: ['Next.js', 'OpenAI', 'Tailwind', 'Vercel'],
+      summary: 'AI-powered sustainability dashboard with predictive carbon footprint modeling.',
+      description: 'Created a beautiful, data-dense dashboard for GreenTech Solutions that visualizes real-time energy usage, waste metrics, and supply chain emissions. The AI layer predicts future carbon footprint based on operational changes and recommends reduction strategies with ROI estimates.',
+      results: [
+        { label: 'Active Users', value: '2,400' },
+        { label: 'Carbon Reduced', value: '18%' },
+        { label: 'Prediction Accuracy', value: '91%' },
+        { label: 'Load Time', value: '0.8s' },
+      ],
+      colorHex: '#00E676',
+    },
+    {
+      id: 4,
+      name: 'DocMonkey',
+      client: 'LegalEase LLP',
+      category: ['ai', 'automation'],
+      tags: ['NLP', 'OCR', 'GPT-4', 'Document AI'],
+      summary: 'Intelligent document processing that cut legal review time by 75%.',
+      description: 'Built an end-to-end document intelligence system for LegalEase LLP. Ingests contracts, extracts key clauses using fine-tuned NLP models, flags risks, and generates summary briefs. Handles 15+ document formats including scanned PDFs via custom OCR pipeline.',
+      results: [
+        { label: 'Review Time', value: '-75%' },
+        { label: 'Clause Accuracy', value: '97%' },
+        { label: 'Docs Processed', value: '50K+' },
+        { label: 'Formats Supported', value: '15+' },
+      ],
+      colorHex: '#FF3366',
+    },
+    {
+      id: 5,
+      name: 'HiveOps',
+      client: 'BuzzLogistics',
+      category: ['automation', 'agents'],
+      tags: ['n8n', 'Webhooks', 'Slack', 'API Orchestration'],
+      summary: 'Warehouse automation system connecting 12 tools into one seamless workflow.',
+      description: 'Integrated BuzzLogistics\' fragmented tool stack into a unified automation layer. Inventory updates trigger reorder workflows, shipping labels generate automatically, and exceptions route to the right team via Slack with actionable buttons. Zero manual data entry.',
+      results: [
+        { label: 'Tools Connected', value: '12' },
+        { label: 'Manual Tasks Eliminated', value: '89%' },
+        { label: 'Order Processing', value: '3x faster' },
+        { label: 'Error Rate', value: '<0.5%' },
+      ],
+      colorHex: '#FFD700',
+    },
+    {
+      id: 6,
+      name: 'PixelForge',
+      client: 'CreativeHub Agency',
+      category: ['web', 'ai'],
+      tags: ['React', 'Stable Diffusion', 'WebGL', 'Node.js'],
+      summary: 'AI-assisted design platform generating brand assets from text prompts.',
+      description: 'Developed a web platform for CreativeHub Agency where clients describe their brand vision in plain language and get AI-generated logos, color palettes, and social media templates. Uses fine-tuned Stable Diffusion models with brand-consistency constraints and a WebGL-powered preview canvas.',
+      results: [
+        { label: 'Assets Generated', value: '120K+' },
+        { label: 'Client Satisfaction', value: '4.8/5' },
+        { label: 'Time to First Draft', value: '30s' },
+        { label: 'Revenue Increase', value: '40%' },
+      ],
+      colorHex: '#FF3366',
+    },
+  ];
+
+  // Render projects
+  const grid = document.getElementById('projects-grid');
+
+  function renderProjects(filter) {
+    grid.innerHTML = '';
+    const filtered = filter === 'all' ? projects : projects.filter(p => p.category.includes(filter));
+    filtered.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = `fade-up project-card relative bg-charcoal-light rounded-2xl border border-banana/10 overflow-hidden cursor-pointer`;
+      card.style.transitionDelay = (i * 80) + 'ms';
+      card.innerHTML = `
+        <div class="card-glow"></div>
+        <div class="relative p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-3 h-3 rounded-full" style="background-color: ${p.colorHex}"></div>
+            <span class="text-warmwhite/40 text-xs font-medium uppercase tracking-wider">${p.client}</span>
+          </div>
+          <h3 class="text-2xl font-bold text-warmwhite mb-3">${p.name}</h3>
+          <p class="text-warmwhite/60 text-sm mb-5">${p.summary}</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${p.tags.map(t => `<span class="text-xs bg-charcoal px-3 py-1 rounded-full text-warmwhite/50 border border-banana/10">${t}</span>`).join('')}
+          </div>
+          <div class="card-details">
+            <span class="text-banana text-sm font-medium flex items-center gap-1">
+              View Details
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      `;
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.addEventListener('click', () => openModal(p));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(p); } });
+      grid.appendChild(card);
+    });
+    // Trigger scroll reveal
+    requestAnimationFrame(() => {
+      document.querySelectorAll('#projects-grid .fade-up').forEach(el => observer.observe(el));
+    });
+  }
+
+  // Modal with focus trapping
+  const modal = document.getElementById('project-modal');
+  const modalContent = modal.querySelector('.modal-content');
+  const modalClose = document.getElementById('modal-close');
+  let lastFocusedElement = null;
+
+  function getFocusableElements() {
+    return modalContent.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+  }
+
+  function trapFocus(e) {
+    if (e.key !== 'Tab') return;
+    const focusable = getFocusableElements();
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  function openModal(p) {
+    lastFocusedElement = document.activeElement;
+    document.getElementById('modal-title').textContent = p.name;
+    document.getElementById('modal-client').textContent = p.client;
+    document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="inline-block text-xs bg-charcoal px-3 py-1 rounded-full text-warmwhite/50 border border-banana/10 mr-2 mb-2">${t}</span>`).join('');
+    document.getElementById('modal-body').innerHTML = `<p>${p.description}</p>`;
+    document.getElementById('modal-results').innerHTML = p.results.map(r => `
+      <div class="bg-charcoal rounded-xl p-4 text-center">
+        <p class="text-banana text-xl font-bold">${r.value}</p>
+        <p class="text-warmwhite/50 text-xs mt-1">${r.label}</p>
+      </div>
+    `).join('');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+    document.addEventListener('keydown', trapFocus);
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', trapFocus);
+    if (lastFocusedElement) { lastFocusedElement.focus(); lastFocusedElement = null; }
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  // Filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(btn.dataset.filter);
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Init
+  renderProjects('all');
+  </script>
+</body>
+</html>

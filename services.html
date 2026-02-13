@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - BananaBot Studios</title>
+  <meta name="description" content="AI development services from BananaBot Studios — agent development, custom AI solutions, workflow automation, consulting, and integration services. Use our Build Calculator for a ballpark estimate.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          banana: '#FFD700',
+          charcoal: '#1A1A2E',
+          'charcoal-light': '#2A2A3E',
+          warmwhite: '#FFF8F0',
+          electric: '#00E676',
+          hotpink: '#FF3366',
+        },
+        fontFamily: {
+          heading: ['Inter', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #1A1A2E; }
+    .dark body { background-color: #1A1A2E; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .banana-fill { transition: width 0.5s ease-out; }
+    @keyframes peel {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+      75% { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .peel-animation { animation: peel 0.6s ease-in-out; }
+  </style>
+</head>
+<body class="font-body text-warmwhite min-h-screen">
+
+  <nav class="fixed top-0 w-full z-50 bg-charcoal/90 backdrop-blur-md border-b border-banana/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-banana tracking-tight">
+        BananaBot<span class="text-warmwhite">Studios</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Home</a>
+        <a href="about.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">About</a>
+        <a href="services.html" class="text-banana transition-colors text-sm font-bold">Services</a>
+        <a href="projects.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Projects</a>
+        <a href="team.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">The Bunch</a>
+        <a href="blog.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Blog</a>
+        <a href="contact.html" class="text-warmwhite/80 hover:text-banana transition-colors text-sm font-medium">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="banana-toggle" id="theme-toggle" title="Toggle ripeness (light/dark mode)" style="width:56px;height:28px;border-radius:14px;position:relative;cursor:pointer;transition:background-color 0.3s;border:2px solid rgba(255,215,0,0.4);">
+          <div class="banana-knob" style="width:22px;height:22px;border-radius:50%;position:absolute;top:1px;left:1px;transition:transform 0.3s ease,background-color 0.3s;display:flex;align-items:center;justify-content:center;">
+            <svg style="width:14px;height:14px" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M75 20C75 20 85 40 80 60C75 80 50 90 30 85C30 85 55 85 65 65C75 45 70 25 75 20Z" stroke="rgba(0,0,0,0.2)" stroke-width="3"/>
+              <path d="M75 20C73 18 68 17 65 20C62 23 63 28 65 30" stroke="rgba(0,0,0,0.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-warmwhite">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-banana/20 px-6 py-4">
+      <a href="index.html" class="block py-2 text-warmwhite/80 hover:text-banana">Home</a>
+      <a href="about.html" class="block py-2 text-warmwhite/80 hover:text-banana">About</a>
+      <a href="services.html" class="block py-2 text-banana font-bold">Services</a>
+      <a href="projects.html" class="block py-2 text-warmwhite/80 hover:text-banana">Projects</a>
+      <a href="team.html" class="block py-2 text-warmwhite/80 hover:text-banana">The Bunch</a>
+      <a href="blog.html" class="block py-2 text-warmwhite/80 hover:text-banana">Blog</a>
+      <a href="contact.html" class="block py-2 text-warmwhite/80 hover:text-banana">Contact</a>
+    </div>
+  </nav>
+
+  <main class="pt-20">
+    <!-- Hero -->
+    <section class="py-20 px-6 text-center">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-black mb-6 text-banana">Our Services</h1>
+        <p class="text-warmwhite/70 text-lg md:text-xl max-w-2xl mx-auto">From seed to ripe deployment. We build AI solutions that actually work.</p>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid">
+
+        <!-- Agent Development -->
+        <div class="fade-up group bg-charcoal-light rounded-2xl p-8 border border-banana/10 hover:border-banana/40 transition-all duration-300 hover:scale-105">
+          <div class="w-14 h-14 bg-banana/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-banana/20 transition-colors">
+            <svg class="w-7 h-7 text-banana" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 01-1.59.659H9.06a2.25 2.25 0 01-1.591-.659L5 14.5m14 0V5.846a2.25 2.25 0 00-.659-1.591l-1.091-1.091M5 14.5V5.846a2.25 2.25 0 01.659-1.591l1.091-1.091"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-warmwhite mb-3">Agent Development</h3>
+          <p class="text-warmwhite/60 text-sm mb-4">Custom AI agents that think, plan, and execute. Multi-agent orchestration, tool integration, and autonomous workflows.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold bg-banana/10 text-banana px-3 py-1 rounded-full">From $5,000</span>
+            <span class="text-xs text-warmwhite/40">per agent</span>
+          </div>
+        </div>
+
+        <!-- Custom AI Solutions -->
+        <div class="fade-up group bg-charcoal-light rounded-2xl p-8 border border-banana/10 hover:border-banana/40 transition-all duration-300 hover:scale-105">
+          <div class="w-14 h-14 bg-banana/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-banana/20 transition-colors">
+            <svg class="w-7 h-7 text-banana" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-warmwhite mb-3">Custom AI Solutions</h3>
+          <p class="text-warmwhite/60 text-sm mb-4">Bespoke machine learning models, fine-tuned LLMs, and RAG pipelines tailored to your domain data and business logic.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold bg-banana/10 text-banana px-3 py-1 rounded-full">From $10,000</span>
+            <span class="text-xs text-warmwhite/40">per project</span>
+          </div>
+        </div>
+
+        <!-- Workflow Automation -->
+        <div class="fade-up group bg-charcoal-light rounded-2xl p-8 border border-banana/10 hover:border-banana/40 transition-all duration-300 hover:scale-105">
+          <div class="w-14 h-14 bg-banana/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-banana/20 transition-colors">
+            <svg class="w-7 h-7 text-banana" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-warmwhite mb-3">Workflow Automation</h3>
+          <p class="text-warmwhite/60 text-sm mb-4">Eliminate repetitive tasks. We build intelligent pipelines that connect your tools, APIs, and processes into seamless flows.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold bg-banana/10 text-banana px-3 py-1 rounded-full">From $3,000</span>
+            <span class="text-xs text-warmwhite/40">per workflow</span>
+          </div>
+        </div>
+
+        <!-- AI Consulting -->
+        <div class="fade-up group bg-charcoal-light rounded-2xl p-8 border border-banana/10 hover:border-banana/40 transition-all duration-300 hover:scale-105">
+          <div class="w-14 h-14 bg-banana/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-banana/20 transition-colors">
+            <svg class="w-7 h-7 text-banana" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-warmwhite mb-3">AI Consulting</h3>
+          <p class="text-warmwhite/60 text-sm mb-4">Strategy sessions, architecture reviews, and roadmap planning. We help you figure out where AI fits before you spend a cent building.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold bg-banana/10 text-banana px-3 py-1 rounded-full">$250/hr</span>
+            <span class="text-xs text-warmwhite/40">retainer available</span>
+          </div>
+        </div>
+
+        <!-- Integration Services -->
+        <div class="fade-up group bg-charcoal-light rounded-2xl p-8 border border-banana/10 hover:border-banana/40 transition-all duration-300 hover:scale-105">
+          <div class="w-14 h-14 bg-banana/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-banana/20 transition-colors">
+            <svg class="w-7 h-7 text-banana" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-warmwhite mb-3">Integration Services</h3>
+          <p class="text-warmwhite/60 text-sm mb-4">Plug AI into your existing stack. CRM, ERP, databases, messaging platforms -- we make everything talk to each other.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold bg-banana/10 text-banana px-3 py-1 rounded-full">From $2,000</span>
+            <span class="text-xs text-warmwhite/40">per integration</span>
+          </div>
+        </div>
+
+        <!-- Training & Workshops -->
+        <div class="fade-up group bg-charcoal-light rounded-2xl p-8 border border-banana/10 hover:border-banana/40 transition-all duration-300 hover:scale-105">
+          <div class="w-14 h-14 bg-banana/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-banana/20 transition-colors">
+            <svg class="w-7 h-7 text-banana" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-warmwhite mb-3">Training & Workshops</h3>
+          <p class="text-warmwhite/60 text-sm mb-4">Upskill your team on AI tools, prompt engineering, and agent frameworks. Half-day to multi-week programs available.</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold bg-banana/10 text-banana px-3 py-1 rounded-full">From $1,500</span>
+            <span class="text-xs text-warmwhite/40">per workshop</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Build Calculator -->
+    <section class="max-w-4xl mx-auto px-6 pb-20" id="calculator">
+      <div class="fade-up bg-charcoal-light rounded-2xl border border-banana/20 overflow-hidden">
+        <div class="p-8 md:p-10">
+          <h2 class="text-3xl font-bold text-banana mb-2">Build Calculator</h2>
+          <p class="text-warmwhite/60 mb-8">Select what you need. Watch the banana ripen as your project grows.</p>
+
+          <!-- Service Toggles -->
+          <div class="space-y-4 mb-8" id="calc-services">
+            <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border border-banana/10 hover:border-banana/30 cursor-pointer transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="calc-check accent-banana w-5 h-5" data-price="5000" data-name="Agent Development">
+                <span class="text-warmwhite font-medium">Agent Development</span>
+              </div>
+              <span class="text-banana font-semibold">$5,000</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border border-banana/10 hover:border-banana/30 cursor-pointer transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="calc-check accent-banana w-5 h-5" data-price="10000" data-name="Custom AI Solution">
+                <span class="text-warmwhite font-medium">Custom AI Solution</span>
+              </div>
+              <span class="text-banana font-semibold">$10,000</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border border-banana/10 hover:border-banana/30 cursor-pointer transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="calc-check accent-banana w-5 h-5" data-price="3000" data-name="Workflow Automation">
+                <span class="text-warmwhite font-medium">Workflow Automation</span>
+              </div>
+              <span class="text-banana font-semibold">$3,000</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border border-banana/10 hover:border-banana/30 cursor-pointer transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="calc-check accent-banana w-5 h-5" data-price="2000" data-name="Integration Services">
+                <span class="text-warmwhite font-medium">Integration Services</span>
+              </div>
+              <span class="text-banana font-semibold">$2,000</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border border-banana/10 hover:border-banana/30 cursor-pointer transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="calc-check accent-banana w-5 h-5" data-price="2000" data-name="AI Consulting (8hrs)">
+                <span class="text-warmwhite font-medium">AI Consulting (8hrs)</span>
+              </div>
+              <span class="text-banana font-semibold">$2,000</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl bg-charcoal border border-banana/10 hover:border-banana/30 cursor-pointer transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="calc-check accent-banana w-5 h-5" data-price="1500" data-name="Training Workshop">
+                <span class="text-warmwhite font-medium">Training Workshop</span>
+              </div>
+              <span class="text-banana font-semibold">$1,500</span>
+            </label>
+          </div>
+
+          <!-- Complexity multiplier -->
+          <div class="mb-8">
+            <label class="text-warmwhite/80 text-sm font-medium mb-3 block">Project Complexity</label>
+            <div class="flex gap-3">
+              <button class="complexity-btn active px-4 py-2 rounded-lg text-sm font-medium border border-banana/20 text-warmwhite/70 hover:border-banana/50 transition-all" data-mult="1">Simple</button>
+              <button class="complexity-btn px-4 py-2 rounded-lg text-sm font-medium border border-banana/20 text-warmwhite/70 hover:border-banana/50 transition-all" data-mult="1.5">Medium</button>
+              <button class="complexity-btn px-4 py-2 rounded-lg text-sm font-medium border border-banana/20 text-warmwhite/70 hover:border-banana/50 transition-all" data-mult="2.2">Complex</button>
+              <button class="complexity-btn px-4 py-2 rounded-lg text-sm font-medium border border-banana/20 text-warmwhite/70 hover:border-banana/50 transition-all" data-mult="3">Bananas</button>
+            </div>
+          </div>
+
+          <!-- Banana Ripeness Progress Bar -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-warmwhite/60 text-sm">Banana Ripeness</span>
+              <span class="text-warmwhite/40 text-xs" id="ripeness-label">Green -- pick some services!</span>
+            </div>
+            <div class="w-full h-8 bg-charcoal rounded-full overflow-hidden border border-banana/20 relative">
+              <div id="banana-bar" class="banana-fill h-full rounded-full flex items-center justify-end pr-3 transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #4a7c10, #7cb518, #FFD700);">
+                <svg id="banana-icon" class="w-6 h-6 text-charcoal opacity-0 transition-opacity duration-300" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4 4 2 8 2 12c0 5 4 9 8 10 1 .2 2-.5 1.5-1.5C10 18 9 15 9 12c0-4 2-7 5-9-2-.5-5-.5-7-1z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimate Display -->
+          <div class="bg-charcoal rounded-2xl p-6 text-center border border-banana/10">
+            <p class="text-warmwhite/60 text-sm mb-1">Estimated Investment</p>
+            <p class="text-5xl font-black text-banana" id="calc-total">$0</p>
+            <p class="text-warmwhite/40 text-xs mt-2" id="calc-summary">Select services above to build your estimate</p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-banana/5 border-t border-banana/20 p-6 text-center">
+          <a href="contact.html" class="inline-block bg-banana text-charcoal font-bold px-8 py-3 rounded-xl hover:bg-banana/90 transition-all duration-300 hover:scale-105">Get a Real Quote</a>
+          <p class="text-warmwhite/40 text-xs mt-2">Estimates are ballpark. Actual pricing depends on scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="max-w-4xl mx-auto px-6 pb-20 text-center fade-up">
+      <h2 class="text-3xl font-bold text-warmwhite mb-4">Ready to build something <span class="text-banana">bananas</span>?</h2>
+      <p class="text-warmwhite/60 mb-8 max-w-xl mx-auto">Tell us what you need. We'll figure out the best path from green idea to ripe product.</p>
+      <a href="contact.html" class="inline-block bg-banana text-charcoal font-bold px-10 py-4 rounded-xl hover:bg-banana/90 transition-all duration-300 hover:scale-105 text-lg">Let's Talk</a>
+    </section>
+  </main>
+
+  <footer class="bg-charcoal border-t border-banana/20 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-banana font-bold text-lg mb-4">BananaBot<span class="text-warmwhite">Studios</span></h3>
+          <p class="text-warmwhite/60 text-sm">Built different. Built bananas.</p>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Navigate</h4>
+          <div class="flex flex-col gap-2">
+            <a href="index.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Home</a>
+            <a href="about.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">About</a>
+            <a href="services.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Services</a>
+            <a href="projects.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Projects</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Company</h4>
+          <div class="flex flex-col gap-2">
+            <a href="team.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">The Bunch</a>
+            <a href="blog.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Blog</a>
+            <a href="contact.html" class="text-warmwhite/60 hover:text-banana text-sm transition-colors">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-warmwhite font-semibold mb-4">Connect</h4>
+          <div class="flex gap-4">
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-warmwhite/60 hover:text-banana transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-banana/10 mt-8 pt-8 text-center">
+        <p class="text-warmwhite/40 text-sm">&copy; 2026 BananaBot Studios. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // Mobile menu toggle
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+  // Banana ripeness theme toggle + localStorage
+  function applyTheme(dark) {
+    if (dark) { document.documentElement.classList.add('dark'); } else { document.documentElement.classList.remove('dark'); }
+    localStorage.setItem('bb-theme', dark ? 'dark' : 'light');
+    // Update knob colors
+    var knob = document.querySelector('.banana-knob');
+    if (knob) { knob.style.transform = dark ? 'translateX(28px)' : 'translateX(0)'; knob.style.background = dark ? '#8B6914' : '#7CCD3A'; }
+    var tog = document.querySelector('.banana-toggle');
+    if (tog) { tog.style.background = dark ? '#2A2A3E' : '#e8e0d4'; }
+  }
+  var saved = localStorage.getItem('bb-theme');
+  if (saved === 'light') { applyTheme(false); } else { applyTheme(true); }
+  document.getElementById('theme-toggle')?.addEventListener('click', function() {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Calculator
+  const checks = document.querySelectorAll('.calc-check');
+  const complexBtns = document.querySelectorAll('.complexity-btn');
+  let multiplier = 1;
+
+  const ripenessStages = [
+    { max: 0, label: 'Green -- pick some services!', gradient: 'linear-gradient(90deg, #4a7c10, #7cb518, #FFD700)' },
+    { max: 5000, label: 'Barely green...', gradient: 'linear-gradient(90deg, #4a7c10, #7cb518)' },
+    { max: 10000, label: 'Getting yellow!', gradient: 'linear-gradient(90deg, #7cb518, #c5b800, #FFD700)' },
+    { max: 20000, label: 'Perfectly ripe!', gradient: 'linear-gradient(90deg, #FFD700, #FFA500)' },
+    { max: 40000, label: 'Brown spots appearing...', gradient: 'linear-gradient(90deg, #FFA500, #8B4513)' },
+    { max: Infinity, label: 'BANANA BREAD TIME!', gradient: 'linear-gradient(90deg, #8B4513, #5C2D0E)' },
+  ];
+
+  function updateCalc() {
+    let base = 0;
+    const selected = [];
+    checks.forEach(c => {
+      if (c.checked) { base += parseInt(c.dataset.price); selected.push(c.dataset.name); }
+    });
+    const total = Math.round(base * multiplier);
+    document.getElementById('calc-total').textContent = '$' + total.toLocaleString();
+    const summary = selected.length ? selected.join(' + ') + (multiplier > 1 ? ' (x' + multiplier + ' complexity)' : '') : 'Select services above to build your estimate';
+    document.getElementById('calc-summary').textContent = summary;
+
+    // Banana bar
+    const maxVal = 50000;
+    const pct = Math.min((total / maxVal) * 100, 100);
+    const bar = document.getElementById('banana-bar');
+    bar.style.width = pct + '%';
+    const icon = document.getElementById('banana-icon');
+    icon.style.opacity = pct > 10 ? '1' : '0';
+    if (pct > 10) icon.classList.add('peel-animation');
+    setTimeout(() => icon.classList.remove('peel-animation'), 600);
+
+    const stage = ripenessStages.find(s => total <= s.max) || ripenessStages[ripenessStages.length - 1];
+    document.getElementById('ripeness-label').textContent = stage.label;
+    bar.style.background = stage.gradient;
+  }
+
+  checks.forEach(c => c.addEventListener('change', updateCalc));
+  complexBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      complexBtns.forEach(b => b.classList.remove('active', 'bg-banana/20', 'border-banana', 'text-banana'));
+      btn.classList.add('active', 'bg-banana/20', 'border-banana', 'text-banana');
+      multiplier = parseFloat(btn.dataset.mult);
+      updateCalc();
+    });
+  });
+  // Init first button style
+  complexBtns[0].classList.add('bg-banana/20', 'border-banana', 'text-banana');
+  </script>
+</body>
+</html>
